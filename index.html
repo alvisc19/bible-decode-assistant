@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page settings -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bible Decode Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP: the title bar -->
+  <header>
+    <h1>Bible Decode Assistant</h1>
+    <p class="subtitle">Type a Bible passage, like <strong>John 3:16</strong> or <strong>Psalm 23</strong>.</p>
+  </header>
+
+  <!-- MIDDLE: where the conversation shows up -->
+  <main id="chat">
+    <div class="message assistant">
+      <p>Hi! I'm the Bible Decode Assistant. Type a passage below and I'll show it to you.</p>
+      <p class="note">Coming soon: ask questions like "What does the Bible say about worry?"</p>
+    </div>
+  </main>
+
+  <!-- BOTTOM: the text box and Send button -->
+  <form id="ask-form">
+    <input id="question" type="text" placeholder="Try: John 3:16" autocomplete="off" required>
+    <button type="submit">Send</button>
+  </form>
+
+  <!-- Load the JavaScript last, after the page is built -->
+  <script src="script.js"></script>
+</body>
+</html>
