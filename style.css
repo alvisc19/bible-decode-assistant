@@ -37,6 +37,12 @@ h1 {
   font-size: 1.6rem;
 }
 
+.tagline {
+  margin: 2px 0 0;
+  font-weight: bold;
+  color: var(--accent);
+}
+
 .subtitle {
   margin: 6px 0 0;
   color: var(--muted);
