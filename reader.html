@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read the Bible | The Bible Decode</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP: title and the book/chapter pickers -->
+  <header>
+    <!-- Pick a chapter and start reading!
+         Keep the <h1> and <p> tags. Only change the words between them. -->
+    <h1>Read the Bible</h1>
+    <p class="tagline">Pick a chapter and start reading.</p>
+
+    <div class="picker">
+      <select id="book" aria-label="Book"></select>
+      <select id="chapter" aria-label="Chapter"></select>
+    </div>
+  </header>
+
+  <!-- MIDDLE: the chapter text shows up here -->
+  <main id="reader">
+    <h2 id="chapter-title"></h2>
+    <div id="chapter-text" class="chapter-text"></div>
+    <p id="translation-note" class="note"></p>
+  </main>
+
+  <!-- BOTTOM: Previous and Next buttons -->
+  <nav class="chapter-nav">
+    <button id="prev" type="button">◀ Previous</button>
+    <a href="index.html" class="ask-link">Ask Joshua</a>
+    <button id="next" type="button">Next ▶</button>
+  </nav>
+
+  <script src="books.js"></script>
+  <script src="reader.js"></script>
+</body>
+</html>

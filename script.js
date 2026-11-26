@@ -87,6 +87,16 @@ function showPassage(result) {
   note.textContent = result.translation_name + " (" + result.translation_note + ")";
   box.appendChild(note);
 
+  // Link to read the whole chapter in the Bible reader
+  const first = result.verses[0];
+  const link = document.createElement("a");
+  link.className = "read-more";
+  link.href = "reader.html?book=" + encodeURIComponent(first.book_name) + "&chapter=" + first.chapter;
+  link.textContent = "Read the full chapter →";
+  const linkLine = document.createElement("p");
+  linkLine.appendChild(link);
+  box.appendChild(linkLine);
+
   chat.appendChild(box);
   chat.scrollTop = chat.scrollHeight; // scroll to the newest message
 }
