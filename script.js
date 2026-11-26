@@ -16,15 +16,22 @@ form.addEventListener("submit", async function (event) {
   input.value = "";
   button.disabled = true;
 
-  // Ask the Bible API for the passage
-  try {
-    const result = await getPassage(passage);
-    showPassage(result);
-  } catch (error) {
-    addMessage(
-      "assistant",
-      "Sorry, I couldn't find that passage. Try something like John 3:16 or Psalm 23."
-    );
+  // First, check if the question matches a topic (like "worry")
+  const topic = findTopic(passage);
+
+  if (topic) {
+    await showTopic(topic);
+  } else {
+    // Otherwise, treat it as a Bible passage (like "John 3:16")
+    try {
+      const result = await getPassage(passage);
+      showPassage(result);
+    } catch (error) {
+      addMessage(
+        "assistant",
+        "Sorry, I couldn't find that. Try a passage like John 3:16, or a topic like worry."
+      );
+    }
   }
 
   button.disabled = false;
@@ -82,6 +89,38 @@ function showPassage(result) {
 
   chat.appendChild(box);
   chat.scrollTop = chat.scrollHeight; // scroll to the newest message
+}
+
+// ===== STEP 5: Check if the question matches a topic =====
+// Looks for any topic word as a whole word, so "worry" matches
+// "I worry a lot" but not a word that only contains those letters.
+function findTopic(question) {
+  const text = question.toLowerCase();
+  for (const topic of TOPICS) {
+    for (const word of topic.words) {
+      const pattern = new RegExp("\\b" + word + "\\b");
+      if (pattern.test(text)) {
+        return topic;
+      }
+    }
+  }
+  return null; // no topic matched
+}
+
+// ===== STEP 6: Show every passage for a topic =====
+async function showTopic(topic) {
+  addMessage("assistant", "Here are some verses about " + topic.name.toLowerCase() + ":");
+
+  // Get all the passages at the same time, which is faster
+  const results = await Promise.allSettled(topic.passages.map(getPassage));
+
+  results.forEach(function (result, i) {
+    if (result.status === "fulfilled") {
+      showPassage(result.value);
+    } else {
+      addMessage("assistant", "Sorry, I couldn't load " + topic.passages[i] + ".");
+    }
+  });
 }
 
 // ===== HELPER: Add a simple text message to the chat =====

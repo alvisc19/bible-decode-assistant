@@ -5,6 +5,8 @@ An AI Bible study assistant for The Bible Decode (www.thebibledecoder.com).
 ## Status
 
 - [x] Chat page that looks up Bible passages
+- [x] Topic answers (first topic: worry)
+- [ ] Bible reader page
 - [ ] Switch from World English Bible (practice) to ESV (waiting on approval)
 - [ ] Backend on Vercel that keeps API keys secret
 - [ ] AI explanations and verse suggestions
@@ -17,6 +19,8 @@ An AI Bible study assistant for The Bible Decode (www.thebibledecoder.com).
 | `index.html` | The page: header, chat area, and text box |
 | `style.css` | Colors, fonts, and layout |
 | `script.js` | What happens when you click Send |
+| `topics.js` | Topics like worry, with their trigger words and verses |
+| `ROADMAP.md` | The plan, phase by phase |
 
 ## Rules we follow
 
