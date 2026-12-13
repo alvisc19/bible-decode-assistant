@@ -1,3 +1,7 @@
+/* Heading font: Cormorant Garamond, the same one the Wix site uses.
+   This line must stay at the very top of the file. */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap");
+
 /* ===== COLORS =====
    Change these to change the whole page's look.
    They match the cream and green of thebibledecoder.com. */
@@ -8,6 +12,8 @@
   --accent: #b08a2e;       /* button and highlight color */
   --soft: #e8eee9;         /* light green for your messages */
   --muted: #6b7471;        /* gray for small notes */
+  --heading: #4a3a2d;      /* dark brown headings, same as the Wix site */
+  --heading-font: "Cormorant Garamond", Georgia, serif;
 }
 
 /* ===== WHOLE PAGE ===== */
@@ -34,7 +40,10 @@ header {
 
 h1 {
   margin: 0;
-  font-size: 1.6rem;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 2.2rem;
+  color: var(--heading);
 }
 
 .tagline {
@@ -174,13 +183,14 @@ button:disabled {
 }
 
 #chapter-title {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.5rem;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 1.9rem;
+  color: var(--heading);
   margin: 8px 0 12px;
 }
 
-/* 
- /* Bible text size and spacing */
+/* Bible text size and spacing */
 .chapter-text {  
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.2rem;
